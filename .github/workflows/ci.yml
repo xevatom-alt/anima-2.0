@@ -29,4 +29,3 @@ jobs:
           git diff --check "$BASE_SHA" HEAD
           echo "Baseline checks passed"
 
-# Temporary whitespace control   

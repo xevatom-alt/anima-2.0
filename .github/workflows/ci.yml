@@ -1,0 +1,24 @@
+name: ANIMA CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, setup/ci-001]
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify repository baseline
+        shell: bash
+        run: |
+          test -s README.md
+          git diff-tree --check --root HEAD
+          echo "Baseline checks passed"

@@ -15,10 +15,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          fetch-depth: 0
           persist-credentials: false
       - name: Verify repository baseline
         shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           test -s README.md
-          git diff-tree --check --root HEAD
+          if [[ "$BASE_SHA" =~ ^0{40}$ ]]; then
+            BASE_SHA=$(git hash-object -t tree /dev/null)
+          fi
+          git diff --check "$BASE_SHA" HEAD
           echo "Baseline checks passed"
+
+# Temporary whitespace control   
